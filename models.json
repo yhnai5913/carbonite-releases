@@ -1,0 +1,781 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-10",
+  "defaults": {
+    "image": "openai:gpt-image@2.5-sunburst",
+    "logo": "openai:gpt-image@2.5-sunburst",
+    "thumbnail": "openai:gpt-image@2.5-sunburst",
+    "video": "klingai:kling-video@3-standard"
+  },
+  "imageModels": [
+    {
+      "id": "openai:gpt-image@2.5-sunburst",
+      "name": "GPT Image 2.5 Sunburst",
+      "provider": "OpenAI",
+      "description": "Precision-focused GPT Image 2.5 variant for intricate detail and exact edits, with longer generation times. Default for images, logos and thumbnails.",
+      "legacyIds": ["openai/gpt-image-2.5/sunburst/text-to-image", "openai/gpt-image-2", "fal-ai/gpt-image-1.5"],
+      "size": {
+        "mode": "pixels",
+        "multipleOf": 16,
+        "minEdge": 16,
+        "maxEdge": 3840,
+        "minPixels": 655360,
+        "maxPixels": 8294400,
+        "maxAspectRatio": 3
+      },
+      "aspectRatios": ["auto", "21:9", "16:9", "3:2", "4:3", "5:4", "1:1", "4:5", "3:4", "2:3", "9:16"],
+      "resolutions": ["1K", "2K", "4K"],
+      "sizeNote": "Custom pixels round up to multiples of 16; max edge 3840, 0.655–8.294 MP, max ratio 3:1",
+      "maxReferenceImages": 16,
+      "maxImagesPerRequest": 10,
+      "maxPromptLength": 32000,
+      "outputFormats": ["png", "jpeg", "webp"],
+      "supportsOutputCompression": true,
+      "qualities": ["auto", "low", "medium", "high", "xhigh", "max"],
+      "defaultQuality": "high",
+      "params": {
+        "quality": "settings.quality",
+        "background": "settings.background"
+      },
+      "pricing": {
+        "sizeTiers": [
+          {
+            "pixels": 786432,
+            "low": 0.00402,
+            "medium": 0.00903,
+            "high": 0.03612,
+            "xhigh": 0.0642,
+            "max": 0.14445
+          },
+          {
+            "pixels": 1048576,
+            "low": 0.00588,
+            "medium": 0.01317,
+            "high": 0.05268,
+            "xhigh": 0.09366,
+            "max": 0.21072
+          },
+          {
+            "pixels": 1572864,
+            "low": 0.00474,
+            "medium": 0.01029,
+            "high": 0.04116,
+            "xhigh": 0.07377,
+            "max": 0.16464
+          },
+          {
+            "pixels": 2073600,
+            "low": 0.00441,
+            "medium": 0.01029,
+            "high": 0.0396,
+            "xhigh": 0.07041,
+            "max": 0.1584
+          },
+          {
+            "pixels": 3686400,
+            "low": 0.00615,
+            "medium": 0.01434,
+            "high": 0.05529,
+            "xhigh": 0.09828,
+            "max": 0.2211
+          },
+          {
+            "pixels": 8294400,
+            "low": 0.01113,
+            "medium": 0.02595,
+            "high": 0.10008,
+            "xhigh": 0.1779,
+            "max": 0.40026
+          }
+        ],
+        "sources": ["https://runware.ai/docs/models/openai-gpt-image-2-5-sunburst"],
+        "checkedAt": "2026-12-10",
+        "note": "Token-billed (USD per 1M tokens: text input 5, image input 8, image output 30). The estimate uses the nearest pixel-count row derived from the output-token rate; prompt and reference tokens add to it. Runware reports the actual cost with each result."
+      }
+    },
+    {
+      "id": "openai:gpt-image@2.5-flare",
+      "name": "GPT Image 2.5 Flare",
+      "provider": "OpenAI",
+      "description": "Faster GPT Image 2.5 variant for everyday images and transparent logos.",
+      "legacyIds": ["openai/gpt-image-2.5/flare/text-to-image"],
+      "size": {
+        "mode": "pixels",
+        "multipleOf": 16,
+        "minEdge": 16,
+        "maxEdge": 3840,
+        "minPixels": 655360,
+        "maxPixels": 8294400,
+        "maxAspectRatio": 3
+      },
+      "aspectRatios": ["auto", "21:9", "16:9", "3:2", "4:3", "5:4", "1:1", "4:5", "3:4", "2:3", "9:16"],
+      "resolutions": ["1K", "2K", "4K"],
+      "sizeNote": "Custom pixels round up to multiples of 16; max edge 3840, 0.655–8.294 MP, max ratio 3:1",
+      "maxReferenceImages": 16,
+      "maxImagesPerRequest": 10,
+      "maxPromptLength": 32000,
+      "outputFormats": ["png", "jpeg", "webp"],
+      "supportsOutputCompression": true,
+      "qualities": ["auto", "low", "medium", "high", "xhigh", "max"],
+      "defaultQuality": "high",
+      "params": {
+        "quality": "settings.quality",
+        "background": "settings.background"
+      },
+      "pricing": {
+        "sizeTiers": [
+          {
+            "pixels": 786432,
+            "low": 0.00402,
+            "medium": 0.00903,
+            "high": 0.03612,
+            "xhigh": 0.0642,
+            "max": 0.14445
+          },
+          {
+            "pixels": 1048576,
+            "low": 0.00588,
+            "medium": 0.01317,
+            "high": 0.05268,
+            "xhigh": 0.09366,
+            "max": 0.21072
+          },
+          {
+            "pixels": 1572864,
+            "low": 0.00474,
+            "medium": 0.01029,
+            "high": 0.04116,
+            "xhigh": 0.07377,
+            "max": 0.16464
+          },
+          {
+            "pixels": 2073600,
+            "low": 0.00441,
+            "medium": 0.01029,
+            "high": 0.0396,
+            "xhigh": 0.07041,
+            "max": 0.1584
+          },
+          {
+            "pixels": 3686400,
+            "low": 0.00615,
+            "medium": 0.01434,
+            "high": 0.05529,
+            "xhigh": 0.09828,
+            "max": 0.2211
+          },
+          {
+            "pixels": 8294400,
+            "low": 0.01113,
+            "medium": 0.02595,
+            "high": 0.10008,
+            "xhigh": 0.1779,
+            "max": 0.40026
+          }
+        ],
+        "sources": ["https://runware.ai/docs/models/openai-gpt-image-2-5-flare"],
+        "checkedAt": "2026-12-10",
+        "note": "Token-billed (USD per 1M tokens: text input 5, image input 8, image output 30). The estimate uses the nearest pixel-count row derived from the output-token rate; prompt and reference tokens add to it. Runware reports the actual cost with each result."
+      }
+    },
+    {
+      "id": "openai:gpt-image@2.6-sunburst",
+      "name": "GPT Image 2.6 Sunburst",
+      "provider": "OpenAI",
+      "description": "Newer precision-focused GPT Image generation. Same size, quality and transparency controls as 2.5.",
+      "legacyIds": [],
+      "size": {
+        "mode": "pixels",
+        "multipleOf": 16,
+        "minEdge": 16,
+        "maxEdge": 3840,
+        "minPixels": 655360,
+        "maxPixels": 8294400,
+        "maxAspectRatio": 3
+      },
+      "aspectRatios": ["auto", "21:9", "16:9", "3:2", "4:3", "5:4", "1:1", "4:5", "3:4", "2:3", "9:16"],
+      "resolutions": ["1K", "2K", "4K"],
+      "sizeNote": "Custom pixels round up to multiples of 16; max edge 3840, 0.655–8.294 MP, max ratio 3:1",
+      "maxReferenceImages": 16,
+      "maxImagesPerRequest": 10,
+      "maxPromptLength": 32000,
+      "outputFormats": ["png", "jpeg", "webp"],
+      "supportsOutputCompression": true,
+      "qualities": ["auto", "low", "medium", "high", "xhigh", "max"],
+      "defaultQuality": "high",
+      "params": {
+        "quality": "settings.quality",
+        "background": "settings.background"
+      },
+      "pricing": {
+        "sizeTiers": [
+          {
+            "pixels": 786432,
+            "low": 0.00402,
+            "medium": 0.00903,
+            "high": 0.03612,
+            "xhigh": 0.0642,
+            "max": 0.14445
+          },
+          {
+            "pixels": 1048576,
+            "low": 0.00588,
+            "medium": 0.01317,
+            "high": 0.05268,
+            "xhigh": 0.09366,
+            "max": 0.21072
+          },
+          {
+            "pixels": 1572864,
+            "low": 0.00474,
+            "medium": 0.01029,
+            "high": 0.04116,
+            "xhigh": 0.07377,
+            "max": 0.16464
+          },
+          {
+            "pixels": 2073600,
+            "low": 0.00441,
+            "medium": 0.01029,
+            "high": 0.0396,
+            "xhigh": 0.07041,
+            "max": 0.1584
+          },
+          {
+            "pixels": 3686400,
+            "low": 0.00615,
+            "medium": 0.01434,
+            "high": 0.05529,
+            "xhigh": 0.09828,
+            "max": 0.2211
+          },
+          {
+            "pixels": 8294400,
+            "low": 0.01113,
+            "medium": 0.02595,
+            "high": 0.10008,
+            "xhigh": 0.1779,
+            "max": 0.40026
+          }
+        ],
+        "sources": ["https://runware.ai/docs/models/openai-gpt-image-2-6-sunburst"],
+        "checkedAt": "2026-12-10",
+        "note": "Token-billed (USD per 1M tokens: text input 5, image input 8, image output 30). The estimate uses the nearest pixel-count row derived from the output-token rate; prompt and reference tokens add to it. Runware reports the actual cost with each result."
+      }
+    },
+    {
+      "id": "google:4@3",
+      "name": "Nano Banana 2",
+      "provider": "Google",
+      "legacyIds": ["fal-ai/nano-banana-2"],
+      "size": {
+        "mode": "presets",
+        "dimensions": {
+          "0.5K": {
+            "1:1": [512, 512],
+            "3:2": [632, 424],
+            "2:3": [424, 632],
+            "4:3": [600, 448],
+            "3:4": [448, 600],
+            "4:5": [464, 576],
+            "5:4": [576, 464],
+            "9:16": [384, 688],
+            "16:9": [688, 384],
+            "21:9": [784, 336],
+            "4:1": [1024, 256],
+            "1:4": [256, 1024],
+            "8:1": [1536, 192],
+            "1:8": [192, 1536]
+          },
+          "1K": {
+            "1:1": [1024, 1024],
+            "3:2": [1264, 848],
+            "2:3": [848, 1264],
+            "4:3": [1200, 896],
+            "3:4": [896, 1200],
+            "4:5": [928, 1152],
+            "5:4": [1152, 928],
+            "9:16": [768, 1376],
+            "16:9": [1376, 768],
+            "21:9": [1584, 672],
+            "4:1": [2048, 512],
+            "1:4": [512, 2048],
+            "8:1": [3072, 384],
+            "1:8": [384, 3072]
+          },
+          "2K": {
+            "1:1": [2048, 2048],
+            "3:2": [2528, 1696],
+            "2:3": [1696, 2528],
+            "4:3": [2400, 1792],
+            "3:4": [1792, 2400],
+            "4:5": [1856, 2304],
+            "5:4": [2304, 1856],
+            "9:16": [1536, 2752],
+            "16:9": [2752, 1536],
+            "21:9": [3168, 1344],
+            "4:1": [4096, 1024],
+            "1:4": [1024, 4096],
+            "8:1": [6144, 768],
+            "1:8": [768, 6144]
+          },
+          "4K": {
+            "1:1": [4096, 4096],
+            "3:2": [5056, 3392],
+            "2:3": [3392, 5056],
+            "4:3": [4800, 3584],
+            "3:4": [3584, 4800],
+            "4:5": [3712, 4608],
+            "5:4": [4608, 3712],
+            "9:16": [3072, 5504],
+            "16:9": [5504, 3072],
+            "21:9": [6336, 2688],
+            "4:1": [8192, 2048],
+            "1:4": [2048, 8192],
+            "8:1": [12288, 1536],
+            "1:8": [1536, 12288]
+          }
+        },
+        "autoRatioWithReferences": true
+      },
+      "defaultAspectRatio": "1:1",
+      "defaultResolution": "2K",
+      "maxReferenceImages": 14,
+      "maxImagesPerRequest": 4,
+      "maxPromptLength": 45000,
+      "outputFormats": ["png", "jpeg", "webp"],
+      "params": {
+        "seed": "seed",
+        "systemPrompt": "settings.systemPrompt",
+        "thinkingLevel": "settings.thinking",
+        "webSearch": "providerSettings.google.webSearch"
+      },
+      "paramValues": {
+        "thinkingLevel": {
+          "minimal": "MINIMAL",
+          "high": "HIGH"
+        }
+      },
+      "pricing": {
+        "perResolution": {
+          "0.5K": 0.04657,
+          "1K": 0.06895,
+          "2K": 0.10255,
+          "4K": 0.15295
+        },
+        "webSearchSurcharge": 0.014,
+        "sources": ["https://runware.ai/docs/models/google-nano-banana-2"],
+        "checkedAt": "2026-12-10",
+        "note": "$0.047 at 0.5K, $0.069 at 1K, $0.103 at 2K, $0.153 at 4K; +$0.00028 per input image, +$0.014 per web search"
+      }
+    },
+    {
+      "id": "google:nano-banana@2-lite",
+      "name": "Nano Banana 2 Lite",
+      "provider": "Google",
+      "legacyIds": ["google/nano-banana-2-lite"],
+      "size": {
+        "mode": "presets",
+        "dimensions": {
+          "1K": {
+            "1:1": [1024, 1024],
+            "3:2": [1264, 848],
+            "2:3": [848, 1264],
+            "4:3": [1200, 896],
+            "3:4": [896, 1200],
+            "4:5": [928, 1152],
+            "5:4": [1152, 928],
+            "9:16": [768, 1376],
+            "16:9": [1376, 768],
+            "21:9": [1584, 672],
+            "4:1": [2048, 512],
+            "1:4": [512, 2048],
+            "8:1": [3072, 384],
+            "1:8": [384, 3072]
+          }
+        },
+        "autoRatioWithReferences": true
+      },
+      "defaultAspectRatio": "1:1",
+      "defaultResolution": "1K",
+      "hideResolution": true,
+      "sizeNote": "Fixed 1K output",
+      "maxReferenceImages": 14,
+      "maxImagesPerRequest": 4,
+      "maxPromptLength": 45000,
+      "outputFormats": ["png", "jpeg", "webp"],
+      "params": {
+        "seed": "seed",
+        "systemPrompt": "settings.systemPrompt",
+        "thinkingLevel": "settings.thinking"
+      },
+      "paramValues": {
+        "thinkingLevel": {
+          "minimal": "MINIMAL",
+          "high": "HIGH"
+        }
+      },
+      "pricing": {
+        "perImage": 0.0336,
+        "sources": ["https://runware.ai/docs/models/google-nano-banana-2-lite"],
+        "checkedAt": "2026-12-10",
+        "note": "About $0.034 per image at the fixed 1K size; +$0.00028 per input image"
+      }
+    },
+    {
+      "id": "google:4@2",
+      "name": "Nano Banana Pro",
+      "provider": "Google",
+      "legacyIds": ["fal-ai/nano-banana-pro"],
+      "size": {
+        "mode": "presets",
+        "dimensions": {
+          "1K": {
+            "1:1": [1024, 1024],
+            "3:2": [1264, 848],
+            "2:3": [848, 1264],
+            "4:3": [1200, 896],
+            "3:4": [896, 1200],
+            "4:5": [928, 1152],
+            "5:4": [1152, 928],
+            "9:16": [768, 1376],
+            "16:9": [1376, 768],
+            "21:9": [1584, 672]
+          },
+          "2K": {
+            "1:1": [2048, 2048],
+            "3:2": [2528, 1696],
+            "2:3": [1696, 2528],
+            "4:3": [2400, 1792],
+            "3:4": [1792, 2400],
+            "4:5": [1856, 2304],
+            "5:4": [2304, 1856],
+            "9:16": [1536, 2752],
+            "16:9": [2752, 1536],
+            "21:9": [3168, 1344]
+          },
+          "4K": {
+            "1:1": [4096, 4096],
+            "3:2": [5056, 3392],
+            "2:3": [3392, 5056],
+            "4:3": [4800, 3584],
+            "3:4": [3584, 4800],
+            "4:5": [3712, 4608],
+            "5:4": [4608, 3712],
+            "9:16": [3072, 5504],
+            "16:9": [5504, 3072],
+            "21:9": [6336, 2688]
+          }
+        },
+        "autoRatioWithReferences": true
+      },
+      "defaultAspectRatio": "1:1",
+      "defaultResolution": "2K",
+      "maxReferenceImages": 14,
+      "maxImagesPerRequest": 4,
+      "maxPromptLength": 45000,
+      "outputFormats": ["png", "jpeg", "webp"],
+      "params": {
+        "seed": "seed",
+        "systemPrompt": "settings.systemPrompt",
+        "webSearch": "providerSettings.google.webSearch"
+      },
+      "pricing": {
+        "perResolution": {
+          "1K": 0.138,
+          "2K": 0.138,
+          "4K": 0.244
+        },
+        "sources": ["https://runware.ai/docs/models/google-nano-banana-pro"],
+        "checkedAt": "2026-12-10",
+        "note": "$0.138 per image at 1K and 2K, $0.244 at 4K; +$0.0011 per input image"
+      }
+    },
+    {
+      "id": "bytedance:seedream@5.5",
+      "name": "Seedream 5.5",
+      "provider": "ByteDance",
+      "description": "ByteDance image model with strong text rendering, transparent backgrounds and up to 10 references.",
+      "size": {
+        "mode": "pixels",
+        "multipleOf": 1,
+        "minEdge": 256,
+        "maxEdge": 16383,
+        "minPixels": 921600,
+        "maxPixels": 8294400,
+        "maxAspectRatio": 16
+      },
+      "aspectRatios": ["21:9", "16:9", "3:2", "4:3", "5:4", "1:1", "4:5", "3:4", "2:3", "9:16", "4:1", "1:4", "8:1", "1:8"],
+      "resolutions": ["1K", "2K", "4K"],
+      "sizeNote": "Custom pixels: each edge 256–16383, 0.92–8.29 MP, max ratio 16:1",
+      "maxReferenceImages": 10,
+      "maxImagesPerRequest": 4,
+      "maxPromptLength": 10000,
+      "outputFormats": ["png", "jpeg", "webp"],
+      "supportsOutputCompression": true,
+      "params": {
+        "background": "settings.background"
+      },
+      "pricing": {
+        "pixelTiers": [
+          {
+            "maxPixels": 2610000,
+            "price": 0.02
+          },
+          {
+            "maxPixels": 4630000,
+            "price": 0.035
+          },
+          {
+            "maxPixels": 8294400,
+            "price": 0.079
+          }
+        ],
+        "sources": ["https://runware.ai/docs/models/bytedance-seedream-5-5"],
+        "checkedAt": "2026-12-10",
+        "note": "$0.02 up to 2.61 MP, $0.035 up to 4.63 MP, $0.079 above; +$0.008 per input image"
+      }
+    }
+  ],
+  "videoModels": [
+    {
+      "id": "klingai:kling-video@3-standard",
+      "name": "Kling 3.0 Standard",
+      "provider": "Kling AI",
+      "legacyIds": ["fal-ai/kling-video/v3/standard/image-to-video"],
+      "durations": [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+      "defaultDuration": 5,
+      "resolutions": ["720p"],
+      "defaultResolution": "720p",
+      "aspectRatios": ["16:9", "1:1", "9:16"],
+      "dimensions": {
+        "720p": {
+          "16:9": [1280, 720],
+          "1:1": [960, 960],
+          "9:16": [720, 1280]
+        }
+      },
+      "frames": {
+        "start": true,
+        "end": true,
+        "sizeWithFrames": "omit"
+      },
+      "textToVideo": true,
+      "maxPromptLength": 2500,
+      "params": {
+        "audio": "providerSettings.klingai.sound",
+        "negativePrompt": "negativePrompt"
+      },
+      "pricing": {
+        "perSecond": {
+          "720p": 0.084
+        },
+        "perSecondAudio": {
+          "720p": 0.126
+        },
+        "sources": ["https://runware.ai/docs/models/klingai-video-3-0-standard"],
+        "checkedAt": "2026-12-10"
+      }
+    },
+    {
+      "id": "klingai:kling-video@3-pro",
+      "name": "Kling 3.0 Pro",
+      "provider": "Kling AI",
+      "legacyIds": ["fal-ai/kling-video/v3/pro/image-to-video"],
+      "durations": [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+      "defaultDuration": 5,
+      "resolutions": ["1080p"],
+      "defaultResolution": "1080p",
+      "aspectRatios": ["16:9", "1:1", "9:16"],
+      "dimensions": {
+        "1080p": {
+          "16:9": [1920, 1080],
+          "1:1": [1440, 1440],
+          "9:16": [1080, 1920]
+        }
+      },
+      "frames": {
+        "start": true,
+        "end": true,
+        "sizeWithFrames": "omit"
+      },
+      "textToVideo": true,
+      "maxPromptLength": 2500,
+      "params": {
+        "audio": "providerSettings.klingai.sound",
+        "negativePrompt": "negativePrompt"
+      },
+      "pricing": {
+        "perSecond": {
+          "1080p": 0.112
+        },
+        "perSecondAudio": {
+          "1080p": 0.168
+        },
+        "sources": ["https://runware.ai/docs/models/klingai-video-3-0-pro"],
+        "checkedAt": "2026-12-10"
+      }
+    },
+    {
+      "id": "bytedance:seedance@2.0-fast",
+      "name": "Seedance 2.0 Fast",
+      "provider": "ByteDance",
+      "legacyIds": ["fal-ai/bytedance/seedance/v1.5/pro/image-to-video"],
+      "durations": [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+      "defaultDuration": 5,
+      "resolutions": ["480p", "720p"],
+      "defaultResolution": "720p",
+      "aspectRatios": ["21:9", "16:9", "4:3", "1:1", "3:4", "9:16"],
+      "dimensions": {
+        "480p": {
+          "16:9": [864, 496],
+          "4:3": [752, 560],
+          "1:1": [640, 640],
+          "3:4": [560, 752],
+          "9:16": [496, 864],
+          "21:9": [992, 432]
+        },
+        "720p": {
+          "16:9": [1280, 720],
+          "4:3": [1112, 834],
+          "1:1": [960, 960],
+          "3:4": [834, 1112],
+          "9:16": [720, 1280],
+          "21:9": [1470, 630]
+        }
+      },
+      "frames": {
+        "start": true,
+        "end": true,
+        "sizeWithFrames": "resolution"
+      },
+      "textToVideo": true,
+      "maxPromptLength": 10000,
+      "params": {
+        "audio": "settings.audio"
+      },
+      "pricing": {
+        "perSecond": {
+          "480p": 0.06077,
+          "720p": 0.13068
+        },
+        "sources": ["https://runware.ai/docs/models/bytedance-seedance-2-0-fast"],
+        "checkedAt": "2026-12-10"
+      }
+    },
+    {
+      "id": "bytedance:seedance@2.5",
+      "name": "Seedance 2.5",
+      "provider": "ByteDance",
+      "durations": [4, 5, 6, 8, 10, 12, 15, 20, 25, 30],
+      "defaultDuration": 5,
+      "resolutions": ["480p", "720p", "1080p", "4k"],
+      "defaultResolution": "720p",
+      "aspectRatios": ["21:9", "16:9", "4:3", "1:1", "3:4", "9:16"],
+      "dimensions": {
+        "480p": {
+          "16:9": [854, 480],
+          "4:3": [752, 560],
+          "1:1": [640, 640],
+          "3:4": [560, 752],
+          "9:16": [480, 854],
+          "21:9": [992, 432]
+        },
+        "720p": {
+          "16:9": [1280, 720],
+          "4:3": [1112, 834],
+          "1:1": [960, 960],
+          "3:4": [834, 1112],
+          "9:16": [720, 1280],
+          "21:9": [1470, 630]
+        },
+        "1080p": {
+          "16:9": [1920, 1080],
+          "4:3": [1664, 1248],
+          "1:1": [1440, 1440],
+          "3:4": [1248, 1664],
+          "9:16": [1080, 1920],
+          "21:9": [2206, 946]
+        },
+        "4k": {
+          "16:9": [3840, 2160],
+          "4:3": [3326, 2494],
+          "1:1": [2880, 2880],
+          "3:4": [2494, 3326],
+          "9:16": [2160, 3840],
+          "21:9": [4398, 1886]
+        }
+      },
+      "frames": {
+        "start": true,
+        "end": true,
+        "sizeWithFrames": "resolution"
+      },
+      "textToVideo": true,
+      "maxPromptLength": 50000,
+      "params": {
+        "audio": "settings.audio",
+        "seed": "seed"
+      },
+      "pricing": {
+        "perSecond": {
+          "480p": 0.10366,
+          "720p": 0.23305,
+          "1080p": 0.61354,
+          "4k": 0.92129
+        },
+        "sources": ["https://runware.ai/docs/models/bytedance-seedance-2-5"],
+        "checkedAt": "2026-12-10"
+      }
+    },
+    {
+      "id": "google:3@3",
+      "name": "Veo 3.1 Fast",
+      "provider": "Google",
+      "durations": [4, 6, 8],
+      "defaultDuration": 4,
+      "resolutions": ["720p", "1080p", "4K"],
+      "defaultResolution": "720p",
+      "aspectRatios": ["16:9", "9:16"],
+      "dimensions": {
+        "720p": {
+          "16:9": [1280, 720],
+          "9:16": [720, 1280]
+        },
+        "1080p": {
+          "16:9": [1920, 1080],
+          "9:16": [1080, 1920]
+        },
+        "4K": {
+          "16:9": [3840, 2160],
+          "9:16": [2160, 3840]
+        }
+      },
+      "frames": {
+        "start": true,
+        "end": true,
+        "sizeWithFrames": "resolution"
+      },
+      "textToVideo": true,
+      "maxPromptLength": 3000,
+      "params": {
+        "audio": "providerSettings.google.generateAudio",
+        "seed": "seed"
+      },
+      "pricing": {
+        "perSecond": {
+          "720p": 0.08,
+          "1080p": 0.1,
+          "4K": 0.25
+        },
+        "perSecondAudio": {
+          "720p": 0.1,
+          "1080p": 0.12,
+          "4K": 0.3
+        },
+        "sources": ["https://runware.ai/docs/models/google-veo-3-1-fast"],
+        "checkedAt": "2026-12-10"
+      }
+    }
+  ]
+}
